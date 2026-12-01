@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sello from '../components/Sello.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/billeteras-digitales-argentina/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Billeteras digitales en Argentina', path }];
+const pasos = [
+  { name: 'Separa el dinero de uso diario del ahorro', text: 'Decide cuánto vas a tener en la billetera para pagar y transferir, y cuánto quieres guardar. Son decisiones distintas.' },
+  { name: 'Comprueba quién guarda tu saldo', text: 'Busca el nombre legal de la empresa en las condiciones de uso y luego en los registros oficiales del banco central de Argentina o del organismo que corresponda.' },
+  { name: 'Si hay rendimiento, pregunta de dónde sale', text: 'Pide por escrito en qué se invierte tu saldo, quién administra esa inversión y si tiene riesgo de perder valor.' },
+  { name: 'Revisa el alcance', text: 'Confirma que puedes transferir a cuentas de bancos y de otras billeteras, y que los comercios donde compras aceptan su QR.' },
+  { name: 'Prueba con poco y configura', text: 'Haz una transferencia y un pago pequeños, activa la confirmación con huella, cara o PIN y los avisos de cada movimiento.' },
+];
+const faq = [
+  { q: '¿Cuál es la mejor billetera digital en Argentina?', a: 'La que pase los controles para tu uso. Si vas a dejar saldo, lo más importante es saber quién lo guarda, si genera rendimiento y con qué riesgo. Si solo vas a pagar, pesa más que la acepten donde compras.' },
+  { q: '¿Es lo mismo dejar dinero en una billetera que en un banco?', a: 'No necesariamente. Las protecciones de un depósito bancario y las de un saldo en una empresa de pagos pueden ser distintas. Pregunta a la billetera qué protección tiene tu saldo y compáralo con lo que informa el banco central.' },
+  { q: '¿El rendimiento de una billetera es seguro?', a: 'Depende de en qué se invierta. Si tu saldo se invierte en un fondo, su valor puede subir o bajar. Lee la información del fondo y pregunta quién lo administra antes de dejar dinero que necesites.' },
+  { q: '¿Puedo pagar con QR en cualquier comercio?', a: 'Solo si tu app lee el código del comercio. Algunos códigos funcionan con varias apps y otros solo con una. Mira los logos junto al código o pregunta en la caja.' },
+];
+---
+<Base
+  title="Billeteras digitales en Argentina: qué revisar"
+  description="Billeteras digitales en Argentina: qué revisar antes de dejar tu saldo, cómo preguntar por el rendimiento, el alcance del QR y dónde comprobarlo."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo elegir una billetera digital en Argentina', pasos), faqLd(faq)]}
+>
+  <div class="pagina">
+    <Migas items={migas} />
+    <header class="cab">
+      <h1>Elegir billetera digital en Argentina, antes de dejar tu saldo</h1>
+      <Sello pais="ARGENTINA" forma="r" />
+      <p class="lead">Una billetera para pagar el día a día no se elige igual que una donde vas a guardar dinero. Esta página separa las dos decisiones y te da las preguntas para cada una, con dónde comprobar las respuestas.</p>
+    </header>
+    <article class="prosa">
+      <h2>Dos decisiones, no una</h2>
+      <p>Mucha gente usa la billetera digital para dos cosas a la vez: pagar y transferir, y además dejar ahí una parte de su dinero. Son decisiones con riesgos distintos:</p>
+      <div class="tabla"><table>
+        <thead><tr><th></th><th>Dinero para usar</th><th>Dinero para guardar</th></tr></thead>
+        <tbody>
+          <tr><td><b>Qué buscas</b></td><td>Que la acepten en todos lados y que transferir sea fácil</td><td>Que tu saldo esté protegido y, si rinde, entender cómo</td></tr>
+          <tr><td><b>Pregunta clave</b></td><td>¿Dónde la puedo usar y cuánto cuesta?</td><td>¿Quién guarda mi dinero y qué riesgo corre?</td></tr>
+          <tr><td><b>Si sale mal</b></td><td>Pierdes tiempo o pagas una comisión</td><td>Puedes perder parte de lo guardado</td></tr>
+        </tbody>
+      </table></div>
+      <p>Puedes usar una billetera para pagar y otra cuenta, o la misma, para guardar. Lo importante es saber cuál es cuál.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Si vas a dejar saldo: las preguntas que importan</h2>
+      <p>Cuando dejas dinero en una billetera, alguien lo guarda por ti. Antes de dejar más de lo que gastas en una semana, consigue respuestas claras a estas preguntas:</p>
+      <ol class="ruta">
+        <li><b>¿Quién guarda mi dinero?</b> El nombre legal de la empresa, no el de la app.</li>
+        <li><b>¿Qué tipo de entidad es?</b> Un banco, una empresa de pagos u otra figura. La autorización dice qué puede hacer con tu dinero.</li>
+        <li><b>¿Mi saldo está separado del dinero de la empresa?</b> Pregunta dónde se deposita el dinero de los clientes.</li>
+        <li><b>¿Tiene algún seguro o garantía?</b> Y si la tiene, hasta qué monto y en qué casos.</li>
+        <li><b>Si hay rendimiento, ¿de dónde sale?</b> Muchas veces el saldo se invierte en un fondo. Pregunta cuál, quién lo administra y si su valor puede bajar.</li>
+        <li><b>¿Puedo sacar mi dinero cuando quiera?</b> Sin esperar plazos y sin costo, o con qué costo.</li>
+      </ol>
+      <div class="nota"><p><b>Ojo con las comparaciones de rendimiento.</b> Un número más alto no siempre es mejor: puede venir con más riesgo o con condiciones. Compara siempre el mismo tipo de producto y lee de dónde sale ese rendimiento.</p></div>
+
+      <h2>Si la vas a usar para pagar: alcance y costo</h2>
+      <p>Para el uso diario, la mejor billetera es la que funciona donde tú compras y con quien tú transfieres. Comprueba:</p>
+      <ul class="control">
+        <li>Que puedes transferir a cuentas de bancos y de otras billeteras, no solo dentro de la misma app.</li>
+        <li>Que el QR de los comercios donde compras lo puede leer tu app. Algunos códigos son comunes a varias apps y otros no.</li>
+        <li>Que la billetera te da una tarjeta, física o virtual, si compras en tiendas que no aceptan QR o en línea.</li>
+        <li>Que conoces el costo de cada operación, en especial retirar efectivo y pagar en otra moneda.</li>
+        <li>Que te notifica cada movimiento al momento.</li>
+      </ul>
+
+      <h2>Una regla simple para empezar</h2>
+      <p>Mientras no tengas todas las respuestas, deja en la billetera solo lo que vas a gastar en los próximos días. Cuando hayas comprobado quién guarda tu dinero, qué protección tiene y de dónde sale el rendimiento, decide con calma si quieres guardar más. Esa prudencia no te cuesta casi nada y te protege de la mayoría de las sorpresas.</p>
+
+      <h2>Compras en otra moneda</h2>
+      <p>Si compras en sitios del exterior o viajas, pregunta a tu billetera cómo convierte la moneda: qué tipo de cambio usa, si cobra una comisión aparte y si se suman impuestos o recargos. No te damos las reglas porque cambian: búscalas en el sitio oficial del organismo recaudador y del banco central, y pide a la billetera un ejemplo por escrito con una compra de prueba.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Dónde comprobar cada respuesta en Argentina</h2>
+      <ul class="control">
+        <li><b>El banco central de Argentina.</b> Publica información sobre entidades financieras y proveedores de servicios de pago, y explica cómo funcionan las transferencias y los pagos con QR.</li>
+        <li><b>El organismo que supervisa los fondos de inversión.</b> Si tu saldo se invierte en un fondo, ahí puedes buscar el fondo y a quien lo administra.</li>
+        <li><b>La autoridad de protección al consumidor.</b> Es donde reclamas si la billetera no responde por sus canales.</li>
+      </ul>
+      <p>Entra siempre escribiendo tú la dirección del sitio oficial. Desconfía de enlaces que te llegan por mensaje, aunque usen el logo de tu billetera.</p>
+
+      <h2>Si tienes un negocio en Argentina</h2>
+      <p>Para cobrar con billetera, compara al menos dos opciones con las mismas preguntas: comisión por cobro, plazo en que el dinero queda disponible, si tu código QR lo pueden pagar clientes de otras apps y qué pasa con las devoluciones. Escribe las respuestas en una tabla y elige con números, no con publicidad.</p>
+      <p>Y cuando el cobro esté resuelto, piensa en que vuelvan: tus clientes ya llevan su billetera en el celular, y tu <a href="/tarjetas-de-tienda-en-el-wallet/">tarjeta de tienda en el Wallet</a> puede ir en el mismo lugar.</p>
+
+      <h2>Señales de alerta</h2>
+      <ul class="control">
+        <li>Rendimientos «garantizados» muy por encima de los de otras opciones, sin explicar de dónde salen.</li>
+        <li>Pedidos de claves, códigos o «validaciones» por mensaje o llamada.</li>
+        <li>Promesas de premios por invitar personas que dependen de que esas personas depositen dinero.</li>
+        <li>Ningún nombre legal ni dirección de la empresa a la vista.</li>
+      </ul>
+
+      <h2>Cómo elegir, en cinco pasos</h2>
+      <ol class="ruta">
+        {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+      </ol>
+      <p>Para hacerlo punto por punto, usa el <a href="/">control de aduana del pasaporte</a>: sella Argentina, marca «Dejar dinero guardado en la app» y verás los controles clave para tu saldo.</p>
+
+      <section class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+      <Sigue path={path} />
+    </article>
+  </div>
+</Base>

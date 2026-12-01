@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sello from '../components/Sello.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/tarjetas-de-tienda-en-el-wallet/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tarjetas de tienda en el Wallet', path }];
+const pasos = [
+  { name: 'Escanea el código de la tienda', text: 'La tienda te muestra un QR en la caja o te manda un enlace. Ábrelo con la cámara del celular.' },
+  { name: 'Agrega la tarjeta', text: 'El celular te muestra la tarjeta con el logo de la tienda y un botón para agregarla a tu billetera.' },
+  { name: 'Muéstrala en cada visita', text: 'Abre tu billetera, elige la tarjeta y muéstrala en la caja para que la sellen o la lean.' },
+  { name: 'Revisa tu avance', text: 'La tarjeta se actualiza sola en tu celular con cada visita.' },
+];
+const faq = [
+  { q: '¿Una tarjeta de tienda en el Wallet sirve para pagar?', a: 'No. Es un pase que te identifica en el programa de la tienda. Pagas como siempre, con tu tarjeta, QR, transferencia o efectivo.' },
+  { q: '¿Tengo que descargar la app de la tienda?', a: 'No. La billetera ya viene en tu celular; solo agregas la tarjeta escaneando un código.' },
+  { q: '¿La tienda ve mis datos de pago?', a: 'No. La tarjeta de tienda y tus tarjetas de pago viven en la misma billetera pero son independientes. La tienda ve los datos que tú le das al registrarte y tus visitas al programa.' },
+  { q: '¿Cómo borro una tarjeta de tienda?', a: 'Desde la billetera del celular: abre la tarjeta, entra a sus detalles y elige eliminarla.' },
+];
+---
+<Base
+  title="Tarjetas de tienda en el Wallet: cómo funcionan"
+  description="Tarjetas de tienda en el Wallet: cómo se guardan en el celular, qué datos ven las tiendas, por qué no necesitas otra app y qué le conviene a un negocio."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo guardar una tarjeta de tienda en el Wallet', pasos), faqLd(faq)]}
+  sticky
+>
+  <div class="pagina">
+    <Migas items={migas} />
+    <header class="cab">
+      <h1>La última página del pasaporte: tus tarjetas de tienda en el celular</h1>
+      <Sello pais="WALLET" forma="r" />
+      <p class="lead">La billetera de tu teléfono no solo guarda tarjetas de pago. También guarda boletos, pases y las tarjetas de lealtad de las tiendas donde compras. Esta página explica cómo funcionan y por qué a un negocio le conviene estar ahí.</p>
+    </header>
+    <article class="prosa">
+      <h2>Qué es una tarjeta de tienda en el Wallet</h2>
+      <p>Es la versión digital de la tarjeta de lealtad que antes te daban en papel o en plástico: la de «junta tus visitas y llévate un premio». En lugar de cargarla en la cartera, la guardas en la billetera del celular, junto a tus tarjetas de pago. Lleva el logo de la tienda, tu avance en el programa y, a veces, un código para que la lean en la caja.</p>
+      <p>No es un medio de pago ni guarda dinero. Por eso no necesita los controles de aduana de las <a href="/">billeteras digitales</a>: no hay saldo que proteger. Lo que sí conviene revisar es qué datos te piden al registrarte.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Cómo se guarda, paso a paso</h2>
+      <ol class="ruta">
+        {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+      </ol>
+
+      <h2>Qué cambia frente a la tarjeta de papel o la app de la tienda</h2>
+      <div class="tabla"><table>
+        <thead><tr><th></th><th>Tarjeta de lealtad de papel</th><th>App de la tienda</th><th>Tarjeta en el Wallet</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dónde vive</b></td><td>En tu cartera</td><td>En una app más</td><td>En la billetera que ya tienes</td></tr>
+          <tr><td><b>Qué tienes que hacer</b></td><td>Acordarte de llevarla</td><td>Descargar, registrarte, abrirla</td><td>Escanear un código una vez</td></tr>
+          <tr><td><b>Si cambias de celular</b></td><td>No aplica</td><td>Vuelves a entrar</td><td>Se recupera con tu cuenta del teléfono</td></tr>
+          <tr><td><b>Si la pierdes</b></td><td>Empiezas de cero</td><td>No se pierde</td><td>No se pierde</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Para el cliente: qué revisar</h2>
+      <ul class="control">
+        <li>Qué datos te piden al registrarte y para qué los usan (búscalo en el aviso de privacidad de la tienda).</li>
+        <li>Cómo dejar de recibir notificaciones de la tarjeta si no las quieres.</li>
+        <li>Qué cuenta como visita y qué premio recibes, escrito en la tarjeta.</li>
+      </ul>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Para el negocio: por qué estar en la billetera de tu cliente</h2>
+      <p>En las otras páginas del pasaporte vimos que tus clientes eligen su billetera con cuidado y la llevan siempre. Es el lugar del celular que más abren en la caja. Si tu tarjeta de lealtad está ahí, tu cliente la tiene a mano justo cuando paga, y tú no dependes de que se acuerde de una tarjeta de papel o de abrir otra app.</p>
+      <p>Lo que necesitas para empezar es poco: decidir qué cuenta como visita, cuántos sellos lleva la tarjeta y qué premio das. Para un negocio pequeño, una tarjeta de sellos con un premio claro suele ser más simple que un programa de puntos.</p>
+    </article>
+
+    <Transicion campaign="transicion" titulo="Por qué tu tarjeta de lealtad tiene que vivir en el Wallet de tu cliente" />
+
+    <article class="prosa">
+      <h2>Cómo se ve en la caja</h2>
+      <p>Tu cliente paga con su celular. Junto a la caja hay un QR con tu logo: lo escanea y tu tarjeta queda en su billetera, al lado de la tarjeta con la que acaba de pagar. En la siguiente visita la muestra, tú la sellas con un toque y él ve su avance. Si deja de venir, le mandas una notificación a esa misma tarjeta.</p>
+      <section class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+    </article>
+    <Almendro campaign="transicion" ampliada />
+    <Sigue path={path} />
+  </div>
+</Base>

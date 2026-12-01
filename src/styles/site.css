@@ -1,0 +1,143 @@
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/forum-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/forum-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/brygada-1918-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/brygada-1918-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/brygada-1918-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/brygada-1918-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Pasaporte de Billeteras · 11A · Guinda de pasaporte, Dorado de escudo, Papel de visa, Verde de sello migratorio, Tinta de firma */
+:root{
+  --c1:#6B1E2E;--c2:#C9A24A;--c3:#EFEAD8;--c4:#2E7D5B;--c5:#2C2A33;
+  --c1d:#561523;--c4t:#22603f;--linea:#d8d0b4;--suave:#4a4752;
+  --fd:'Forum',Georgia,serif;--ft:'Brygada 1918',Georgia,serif;
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72'%3E%3Ccircle cx='22' cy='24' r='15' fill='none' stroke='%232E7D5B' stroke-width='1.2' opacity='.35'/%3E%3Ccircle cx='22' cy='24' r='11' fill='none' stroke='%232E7D5B' stroke-width='.7' opacity='.35'/%3E%3Crect x='52' y='38' width='36' height='22' rx='3' fill='none' stroke='%236B1E2E' stroke-width='1.2' opacity='.3' transform='rotate(-8 70 49)'/%3E%3Cpath d='M58 49h24' stroke='%236B1E2E' stroke-width='.8' opacity='.3' transform='rotate(-8 70 49)'/%3E%3C/svg%3E");
+  --motif2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72'%3E%3Ccircle cx='22' cy='24' r='15' fill='none' stroke='%23C9A24A' stroke-width='1.2' opacity='.3'/%3E%3Ccircle cx='22' cy='24' r='11' fill='none' stroke='%23C9A24A' stroke-width='.7' opacity='.3'/%3E%3Crect x='52' y='38' width='36' height='22' rx='3' fill='none' stroke='%23EFEAD8' stroke-width='1.2' opacity='.18' transform='rotate(-8 70 49)'/%3E%3Cpath d='M58 49h24' stroke='%23EFEAD8' stroke-width='.8' opacity='.18' transform='rotate(-8 70 49)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--c1);color:var(--c3);font:400 18px/1.62 var(--ft);overflow-wrap:break-word}
+img,svg{max-width:100%}
+a{color:var(--c2);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--c3)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.12;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-size:clamp(32px,6.4vw,56px)}
+h2{font-size:clamp(26px,3.8vw,34px);margin-top:1.5em}
+h3{font-size:clamp(21px,2.6vw,24px);margin-top:1.3em}
+p,ul,ol{margin:0 0 1em}
+li{margin-bottom:.45em}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--c3);color:var(--c1);padding:8px;z-index:9}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:2px 20px;padding:12px clamp(16px,4vw,40px);flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--c2)}
+.brand:hover{color:var(--c2)}
+.sym{flex:none;filter:url(#rough);overflow:visible}
+.wm{font-family:var(--fd);font-size:22px;line-height:1;letter-spacing:.14em;display:flex;flex-direction:column;color:var(--c2)}
+.wm small{font-size:11px;letter-spacing:.28em;margin-top:4px}
+.top nav{display:flex;gap:0 14px;flex-wrap:wrap;font:400 16px var(--fd);letter-spacing:.08em;text-transform:uppercase}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--c3);text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--c2)}
+
+main{max-width:1180px;margin:0 auto;padding:0 clamp(10px,3vw,40px) 48px}
+/* Página de pasaporte */
+.pagina{background:var(--c3);color:var(--c5);border-radius:4px;padding:clamp(18px,4vw,48px);box-shadow:inset 0 0 0 6px var(--c3),inset 0 0 0 7px var(--linea);position:relative}
+.pagina a{color:var(--c1)}
+.pagina a:hover{color:var(--c4)}
+.pagina h1,.pagina h2,.pagina h3{color:var(--c1)}
+.prosa{max-width:740px}
+.lead{font-size:20px;max-width:690px}
+.kicker{display:inline-block;font:400 14px/1.4 var(--fd);letter-spacing:.24em;text-transform:uppercase;color:var(--c4t);margin:6px 0 8px}
+.migas{font-size:15px;margin:0 0 10px}
+.migas ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.migas li{margin:0}
+.migas li+li::before{content:'·';margin-right:6px}
+.cab{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;border-bottom:1px solid var(--linea);padding-bottom:18px;margin-bottom:22px}
+.cab .lead{grid-column:1/-1;margin:0}
+@media (max-width:640px){.cab{grid-template-columns:1fr}.cab .sello{grid-row:1;justify-self:end;margin:-6px 0 -10px}}
+
+/* Sello (firma) */
+.sello{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--c4t);transform:rotate(-9deg);flex:none}
+.sello small{font:700 10px/1.3 var(--ft);letter-spacing:.2em}
+.sello b{font:400 19px/1.05 var(--fd);letter-spacing:.06em;margin:3px 0}
+.sello-c{width:118px;height:118px;border:2.5px solid var(--c4);border-radius:50%;box-shadow:inset 0 0 0 4px var(--c3),inset 0 0 0 5.5px var(--c4)}
+.sello-r{width:136px;height:80px;border:2.5px solid var(--c1);border-radius:6px;color:var(--c1);box-shadow:inset 0 0 0 4px var(--c3),inset 0 0 0 5.5px var(--c1);transform:rotate(6deg)}
+
+/* Separador: fila de sellos con perforación */
+.sep{height:30px;margin:34px 0 10px;background:var(--motif) 0 -20px/72px 54px repeat-x;border-top:1.5px dashed var(--linea)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;background:var(--c2);color:var(--c1);font:400 18px/1.2 var(--fd);letter-spacing:.1em;text-decoration:none;border:0;cursor:pointer;text-align:center;border-radius:2px;transition:transform .15s}
+.btn:hover{color:var(--c1);background:var(--c3);transform:translateY(-1px)}
+.pagina .btn{background:var(--c1);color:var(--c3)}
+.pagina .btn:hover{background:var(--c5);color:var(--c3)}
+.btn.sec{background:transparent;color:var(--c3);box-shadow:inset 0 0 0 1.5px var(--c2)}
+.pagina .btn.sec{color:var(--c1);box-shadow:inset 0 0 0 1.5px var(--c1);background:transparent}
+
+.tabla{overflow-x:auto;margin:0 0 1.3em;border:1px solid var(--linea);background:#f6f2e4}
+.tabla table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.tabla th,.tabla td{border-bottom:1px solid var(--linea);padding:9px 12px;text-align:left;vertical-align:top}
+.tabla thead th{background:var(--c1);color:var(--c3);font-weight:700}
+.tabla tbody tr:last-child td{border-bottom:0}
+@media (max-width:480px){.tabla table{font-size:15px}.tabla th,.tabla td{padding:8px}}
+ul.control{list-style:none;padding:0}
+ul.control li{position:relative;padding-left:34px}
+ul.control li::before{content:'';position:absolute;left:0;top:.2em;width:22px;height:22px;border:2px solid var(--c4);border-radius:50%;box-shadow:inset 0 0 0 3px var(--c3),inset 0 0 0 4.5px var(--c4)}
+ol.ruta{padding-left:1.4em}
+ol.ruta li::marker{font-family:var(--fd);color:var(--c1);font-size:1.15em}
+.nota{border-left:4px solid var(--c2);background:#f6f0dc;padding:12px 16px;margin:0 0 1.3em}
+.nota p:last-child{margin:0}
+.faq h3{font-family:var(--ft);font-weight:700;font-size:19px;letter-spacing:0}
+
+/* Portada */
+.hero{text-align:center;padding:8px 0 26px;background:var(--motif2)}
+.hero .lead{margin:0 auto 6px;color:var(--c3)}
+.hero h1{color:var(--c3);max-width:780px;margin:0 auto .35em}
+.paginas{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.paginas li{margin:0;border:1.5px solid var(--linea);padding:14px 16px;background:#f6f2e4;border-radius:4px}
+.paginas small{display:block;font:700 11px var(--ft);letter-spacing:.2em;color:var(--c4t)}
+.paginas a{font:400 22px/1.2 var(--fd)}
+.paginas p{margin:6px 0 0;font-size:16px}
+
+/* Almendro (A) */
+.alm{background:var(--c1d) var(--motif2);color:var(--c3);border:1.5px solid var(--c2);border-radius:4px;padding:clamp(18px,3vw,30px);margin:36px 0 6px}
+.alm h2,.alm h3{color:var(--c2);margin-top:0}
+.alm h3{margin-top:1em}
+.alm a{color:var(--c2)}
+.alm .checks{list-style:none;padding:0}
+.alm .contra{font-size:16px}
+.alm .btn{background:var(--c2);color:var(--c1)}
+.alm .pasos{padding-left:1.3em}
+
+/* Transición (B) */
+.trans{background:#fff;color:var(--c5);border:2px solid var(--c1);border-radius:4px;padding:clamp(16px,3vw,28px);margin:26px 0;position:relative}
+.trans h2{color:var(--c1);margin-top:.5em}
+.trans-cj{display:inline-block;font:700 11px/1.3 var(--ft);letter-spacing:.2em;color:var(--c1);border:1.5px solid var(--c1);padding:4px 10px;transform:rotate(-2deg)}
+.trans-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+@media (max-width:700px){.trans-g{grid-template-columns:1fr}}
+.trans ul{list-style:none;padding:0;margin:0 0 1em}
+.trans li{position:relative;padding-left:32px}
+.trans .malo li::before,.trans .bueno li::before{position:absolute;left:0;top:.1em;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--ft)}
+.trans .malo li::before{content:'✗';border:1.5px solid var(--c1);color:var(--c1)}
+.trans .bueno li::before{content:'✓';background:var(--c4);color:#fff}
+.trans .btn{background:var(--c1);color:var(--c3)}
+.trans .btn.grande{min-height:54px;font-size:19px}
+.trans .nota{font-size:15px;margin:10px 0 0;border:0;background:none;padding:0}
+.trans .dato{font-weight:700;border-left:4px solid var(--c4);padding-left:12px;margin:12px 0 0}
+
+.sigue{border-top:1.5px dashed var(--linea);margin-top:40px;padding-top:4px}
+.sigue h2{font-size:24px}
+
+.pie{background:var(--motif2);border-top:1px solid var(--c2);padding:24px clamp(16px,4vw,40px) 30px;font-size:16px;text-align:center;color:var(--c3)}
+.pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-bottom:8px}
+.pie nav a{color:var(--c3);display:inline-flex;align-items:center;min-height:44px}
+.pie p{margin:0}
+.pie::after{content:'Un proyecto de Almendro Labs';display:block;margin-top:10px;font-size:14px;letter-spacing:.08em;color:var(--c2)}
+.propiedad::before{content:'Un proyecto de Almendro Labs.'}
+.has-sticky .pie{padding-bottom:90px}
+.sticky{display:none}
+@media (max-width:820px){
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;height:52px;padding:0 12px;background:var(--c1) var(--motif2);border-top:2px solid var(--c2);color:var(--c2);font:400 16px/1.2 var(--fd);letter-spacing:.02em;text-decoration:none;text-align:center}
+  .sticky:hover{color:var(--c3)}
+}

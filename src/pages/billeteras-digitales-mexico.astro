@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sello from '../components/Sello.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/billeteras-digitales-mexico/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Billeteras digitales en México', path }];
+const faq = [
+  { q: '¿Cuál es la mejor billetera digital en México?', a: 'La que pase los controles para tu uso: autorizada, con comisiones claras y aceptada por las personas y comercios con los que te mueves. Si cargas efectivo, pesa mucho cuánto cuesta y dónde puedes hacerlo.' },
+  { q: '¿Puedo recibir dinero de familiares en otro país en una billetera?', a: 'Algunas billeteras lo permiten y otras no. Pregunta qué servicios de envío conectan con la billetera, qué tipo de cambio usan y cuánto llega al final, y compáralo con otras opciones con el mismo monto.' },
+  { q: '¿Qué hago si cargué efectivo y el saldo no aparece?', a: 'Guarda el comprobante con el número de operación, espera el tiempo que indica la billetera y, si no aparece, reclama primero en el soporte de la billetera con ese comprobante. Si no te responden, acude a la autoridad de protección al usuario de servicios financieros.' },
+  { q: '¿Cómo sé si una billetera está autorizada en México?', a: 'Busca el nombre legal de la empresa (está en las condiciones de uso) en el padrón de entidades del supervisor financiero de México, en su sitio oficial. Entra escribiendo tú la dirección.' },
+];
+---
+<Base
+  title="Billeteras digitales en México: qué preguntar"
+  description="Billeteras digitales en México: cómo elegir para pagar, cargar efectivo o recibir dinero de la familia, qué preguntar y dónde comprobarlo."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <div class="pagina">
+    <Migas items={migas} />
+    <header class="cab">
+      <h1>Elegir billetera digital en México: pagar, cargar y recibir</h1>
+      <Sello pais="MÉXICO" />
+      <p class="lead">Para unos, la billetera es para pagar en tiendas; para otros, para cargar efectivo o recibir dinero de la familia. Esta página te da las preguntas de cada caso y dónde comprobar las respuestas.</p>
+    </header>
+    <article class="prosa">
+      <h2>Tres usos, tres listas</h2>
+      <h3>Si la quieres para pagar</h3>
+      <ul class="control">
+        <li>¿Los comercios donde compras aceptan su QR o su tarjeta?</li>
+        <li>¿Te da una tarjeta virtual para compras en línea?</li>
+        <li>¿Te notifica cada pago al momento?</li>
+      </ul>
+      <h3>Si vas a cargar efectivo</h3>
+      <p>Muchas personas cargan su billetera con efectivo en una tienda o en un punto autorizado. Ahí el costo puede estar escondido:</p>
+      <ul class="control">
+        <li>¿Cuánto cobra la billetera por cada carga y cuánto cobra la tienda?</li>
+        <li>¿Hay un monto máximo por carga o por mes?</li>
+        <li>¿En cuánto tiempo aparece el saldo y qué hago si no aparece?</li>
+        <li>¿Te dan un comprobante con número de operación?</li>
+      </ul>
+      <h3>Si vas a recibir dinero de familiares en otro país</h3>
+      <ul class="control">
+        <li>¿Qué servicios de envío pueden depositar en esta billetera?</li>
+        <li>¿Qué tipo de cambio usan y qué comisiones se descuentan en cada lado?</li>
+        <li>¿Cuánto llega al final? Pide un ejemplo con el mismo monto en dos o tres opciones y compara lo que recibes, no la comisión anunciada.</li>
+      </ul>
+      <div class="nota"><p><b>Compara lo que llega, no lo que anuncian.</b> Una comisión baja con un tipo de cambio peor puede dejarte menos dinero que una comisión más alta.</p></div>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Las preguntas que vale la pena hacer siempre</h2>
+      <ol class="ruta">
+        <li>¿Qué empresa guarda mi dinero y qué tipo de entidad es?</li>
+        <li>¿Mi saldo tiene algún seguro o garantía?</li>
+        <li>¿Qué límites tiene mi tipo de cuenta y cómo los subo?</li>
+        <li>¿Puedo transferir a cuentas de cualquier banco?</li>
+        <li>¿Cómo bloqueo la cuenta si pierdo el celular?</li>
+        <li>¿Dónde reclamo y en cuánto tiempo responden?</li>
+      </ol>
+
+      <h2>Cómo probar tu candidata antes de confiarle tu dinero</h2>
+      <p>Las respuestas por escrito ayudan, pero nada sustituye una prueba pequeña. Antes de mover tu sueldo o tus ahorros, haz este recorrido con un monto que no te duela:</p>
+      <ol class="ruta">
+        <li><b>Carga un monto pequeño</b> por el mismo medio que vas a usar siempre (transferencia o efectivo) y anota cuánto tardó y cuánto te cobraron.</li>
+        <li><b>Paga una vez en un comercio</b> donde compras seguido y revisa que llegue la notificación con el monto correcto.</li>
+        <li><b>Envía a otra persona</b> de otro banco y pídele que confirme cuánto recibió.</li>
+        <li><b>Escribe al soporte</b> con una pregunta sencilla y mide cuánto tardan en responder. Así responderán cuando tengas un problema de verdad.</li>
+      </ol>
+      <p>Si algo de esto falla o te cobra algo que no esperabas, ya sabes que esa billetera no es la mejor para ti, aunque otros la recomienden.</p>
+
+      <h2>Dónde comprobar cada respuesta en México</h2>
+      <ul class="control">
+        <li><b>El supervisor financiero de México:</b> su padrón de entidades autorizadas te dice si la empresa detrás de la billetera tiene permiso y de qué tipo.</li>
+        <li><b>El banco central de México:</b> su sección de sistemas de pago explica cómo funcionan las transferencias y los pagos con el celular.</li>
+        <li><b>La autoridad de protección al usuario de servicios financieros:</b> es donde reclamas si la billetera no responde. Revisa también si publica información para comparar comisiones.</li>
+      </ul>
+      <p>Busca tú las direcciones oficiales. Los engaños más comunes usan sitios y mensajes que imitan a estas instituciones.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Si tienes un negocio en México</h2>
+      <p>Para cobrar con billetera o con QR, pide por escrito: comisión por cobro, cargos fijos, plazo para tener el dinero en tu cuenta, si clientes de otras apps pueden pagar tu código y cómo ves cada pago al momento. Tus clientes ya pagan con el celular; tu tarjeta de lealtad puede vivir ahí también, en su <a href="/tarjetas-de-tienda-en-el-wallet/">Wallet</a>.</p>
+
+      <h2>Señales de alerta</h2>
+      <ul class="control">
+        <li>Te piden un depósito para «liberar» un premio o un préstamo.</li>
+        <li>Te llaman para «validar» tu cuenta y te piden un código.</li>
+        <li>La app no muestra el nombre legal de la empresa ni sus comisiones.</li>
+      </ul>
+      <p>Para revisarlo en orden, usa el <a href="/">control de aduana del pasaporte</a>: sella México y marca tus usos.</p>
+
+      <section class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+      <Sigue path={path} />
+    </article>
+  </div>
+</Base>

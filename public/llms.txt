@@ -1,0 +1,15 @@
+# Pasaporte de Billeteras
+
+> Guía en español, país por país, para elegir billetera digital en América Latina sin ranking de marcas: un control de aduana interactivo (país, usos y controles comprobados → visa con avance y pendientes) y guías por país con qué preguntar y dónde comprobarlo (supervisor financiero, banco central, protección al consumidor). No nombra billeteras, bancos ni reguladores ni da cifras de un país. El control corre en el navegador y no guarda datos.
+
+## Páginas
+- [Control de aduana y criterios](https://mejoresbilleterasdigitales.com/): los 7 controles para elegir la mejor billetera digital para tu uso.
+- [Billeteras digitales en Colombia](https://mejoresbilleterasdigitales.com/billeteras-digitales-colombia/): perfiles de uso, familias de billeteras, preguntas y dónde comprobarlas.
+- [Billeteras digitales en Argentina](https://mejoresbilleterasdigitales.com/billeteras-digitales-argentina/): dinero para usar vs para guardar, rendimiento del saldo, QR y otra moneda.
+- [Billeteras digitales en Chile](https://mejoresbilleterasdigitales.com/billeteras-digitales-chile/): tarjeta virtual, de prepago y de débito, pagos sin contacto.
+- [Billeteras digitales en México](https://mejoresbilleterasdigitales.com/billeteras-digitales-mexico/): pagar, cargar efectivo y recibir dinero de la familia.
+- [Tarjetas de tienda en el Wallet](https://mejoresbilleterasdigitales.com/tarjetas-de-tienda-en-el-wallet/): tarjetas de lealtad en la billetera del celular; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://mejoresbilleterasdigitales.com/sobre-nosotros/)
+- [Privacidad](https://mejoresbilleterasdigitales.com/privacidad/)

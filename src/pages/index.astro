@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { PAGINAS } from '../data/site';
+const paises = [
+  { v: 'mx', n: 'MÉXICO', r: 'r1', f: 'c', g: '/billeteras-digitales-mexico/' },
+  { v: 'co', n: 'COLOMBIA', r: 'r2', f: 'c', g: '/billeteras-digitales-colombia/' },
+  { v: 'ar', n: 'ARGENTINA', r: 'r3', f: 'sq', g: '/billeteras-digitales-argentina/' },
+  { v: 'cl', n: 'CHILE', r: 'r4', f: 'c', g: '/billeteras-digitales-chile/' },
+  { v: 'ot', n: 'OTRO PAÍS', r: 'r5', f: 'sq', g: '' },
+];
+const usos = [
+  { v: 'pagar', l: 'Pagar en comercios' },
+  { v: 'enviar', l: 'Enviar y recibir dinero de personas' },
+  { v: 'linea', l: 'Comprar en línea' },
+  { v: 'cobrar', l: 'Cobrar en mi negocio' },
+  { v: 'saldo', l: 'Dejar dinero guardado en la app' },
+];
+const controles = [
+  { id: 'k1', u: 'base', c: 1, t: 'Sé el nombre legal de la empresa que guarda mi dinero (está en las condiciones de uso).' },
+  { id: 'k2', u: 'base', c: 1, t: 'Encontré esa empresa en el listado de entidades autorizadas del supervisor financiero de mi país.' },
+  { id: 'k3', u: 'base', c: 0, t: 'Leí la tabla de comisiones completa: enviar, recibir, retirar, recargar y mantener.' },
+  { id: 'k4', u: 'base', c: 1, t: 'Pide huella, cara o PIN en cada pago, no solo al abrir la app.' },
+  { id: 'k5', u: 'base', c: 0, t: 'Sé cómo bloquearla si pierdo el celular.' },
+  { id: 'k6', u: 'base', c: 0, t: 'Anoté su canal de reclamos y el de la autoridad de protección al consumidor financiero.' },
+  { id: 'p1', u: 'pagar', c: 0, t: 'Los comercios donde compro aceptan su QR o su tarjeta.' },
+  { id: 'p2', u: 'pagar', c: 0, t: 'Me notifica cada pago en el momento.' },
+  { id: 'e1', u: 'enviar', c: 0, t: 'Puedo enviar a cuentas de otros bancos y billeteras, no solo a la misma app.' },
+  { id: 'e2', u: 'enviar', c: 1, t: 'Me muestra el nombre del titular antes de confirmar un envío.' },
+  { id: 'l1', u: 'linea', c: 0, t: 'Me da una tarjeta virtual para compras en línea que puedo pausar o bloquear.' },
+  { id: 'c1', u: 'cobrar', c: 0, t: 'Sé cuánto me cobran por recibir pagos de clientes y en cuánto tiempo llega el dinero.' },
+  { id: 'c2', u: 'cobrar', c: 0, t: 'Puedo ver en mi propio celular que un pago entró, sin depender de la pantalla del cliente.' },
+  { id: 's1', u: 'saldo', c: 1, t: 'Sé si mi saldo está protegido por un seguro o una garantía, y hasta dónde.' },
+  { id: 's2', u: 'saldo', c: 0, t: 'Si ofrece rendimiento por el saldo, entiendo quién lo paga y en qué se invierte.' },
+];
+---
+<Base
+  title="Mejores billeteras digitales por país | Pasaporte"
+  description="Las mejores billeteras digitales para tu país, sin ranking de marcas: elige país y uso, pasa tu billetera por el control de aduana y sabe qué comprobar."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <span class="kicker" style="color:var(--c2)">Pasaporte · página 1</span>
+    <h1>Las mejores billeteras digitales, país por país</h1>
+    <p class="lead">No hay una billetera mejor para todos. Hay una mejor para ti, en tu país y para lo que la vas a usar. Sella tu país, pasa tu billetera candidata por el control de aduana y sal con tu visa.</p>
+  </section>
+
+  <section class="pagina herr" id="pasaporte" aria-labelledby="pp-h">
+    <form id="aduana" novalidate>
+      <fieldset class="s-page">
+        <legend id="pp-h" class="s-h">Elige tu país</legend>
+        {paises.map((p) => (
+          <label class={`s-st ${p.f === 'sq' ? 'sq' : ''} ${p.r}`}>
+            <input type="radio" name="pais" value={p.v} data-n={p.n} data-g={p.g} checked={p.v === 'co'}>
+            <b>{p.n}</b><span>ENTRADA</span>
+          </label>
+        ))}
+      </fieldset>
+      <p class="guia" id="guia"><a href="/billeteras-digitales-colombia/">Leer la guía de Colombia →</a></p>
+
+      <fieldset class="usos">
+        <legend>¿Para qué la quieres?</legend>
+        {usos.map((u, i) => (
+          <label class="ch"><input type="checkbox" name="uso" value={u.v} checked={i < 2}> {u.l}</label>
+        ))}
+      </fieldset>
+
+      <fieldset class="ctrl">
+        <legend>Control de aduana: marca lo que ya comprobaste de tu billetera candidata</legend>
+        <p class="ayuda">Los controles con <span class="clave">clave</span> son los que no deberías saltarte.</p>
+        {controles.map((c) => (
+          <label class="ch" data-u={c.u} hidden={!['base', 'pagar', 'enviar'].includes(c.u)}>
+            <input type="checkbox" name="ctrl" value={c.id} data-c={c.c}> {c.t} {c.c ? <span class="clave">clave</span> : null}
+          </label>
+        ))}
+      </fieldset>
+      <button type="submit" class="btn">Sellar mi país</button>
+    </form>
+
+    <div id="visa" class="visa" aria-live="polite" hidden>
+      <div class="visa-h"><span>VISA</span><span id="v-fecha"></span></div>
+      <div class="visa-g">
+        <div class="sello sello-c" id="v-sello"><small id="v-est">ENTRADA</small><b id="v-pais"></b><small id="v-f2"></small></div>
+        <dl class="cifras">
+          <div><dt>Controles cumplidos</dt><dd id="v-n"></dd></div>
+          <div><dt>Avance</dt><dd id="v-pct"></dd></div>
+          <div><dt>Claves pendientes</dt><dd id="v-cl"></dd></div>
+        </dl>
+      </div>
+      <p id="v-frase" class="v-frase"></p>
+      <h3 id="v-ph">Te falta comprobar</h3>
+      <ul class="control" id="v-pend"></ul>
+      <h3>Dónde comprobarlo</h3>
+      <ul id="v-donde"></ul>
+      <p id="v-guia"></p>
+    </div>
+  </section>
+
+  <Transicion campaign="home" titulo="Última página del pasaporte: tus tarjetas de tienda en el Wallet" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+  </Transicion>
+
+  <section class="pagina" style="margin-top:22px">
+    <article class="prosa">
+      <h2 style="margin-top:0">Las mejores billeteras digitales: cómo decidimos cuál es «la mejor»</h2>
+      <p>Este pasaporte no tiene un ranking de marcas, y es a propósito. Las billeteras cambian de comisiones, de funciones y de condiciones con frecuencia, y lo que en un país es una gran opción en otro ni siquiera existe. Un ranking de hoy puede estar equivocado el mes que viene. Lo que no cambia son las preguntas que separan una buena billetera de una mala.</p>
+      <p>Por eso, para nosotros, la mejor billetera digital es la que pasa estos siete controles <b>para tu uso</b>:</p>
+      <div class="tabla"><table>
+        <thead><tr><th>Control</th><th>Qué preguntas</th><th>Dónde lo compruebas</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Autorización</b></td><td>¿Qué empresa guarda tu dinero y está autorizada?</td><td>Listado de entidades del supervisor financiero de tu país</td></tr>
+          <tr><td><b>2. Protección del saldo</b></td><td>¿Hay seguro o garantía para tu dinero?</td><td>Condiciones de uso y sitio del supervisor o del banco central</td></tr>
+          <tr><td><b>3. Comisiones</b></td><td>¿Cuánto cuesta enviar, recibir, retirar y mantener?</td><td>Tabla de comisiones de la billetera</td></tr>
+          <tr><td><b>4. Seguridad</b></td><td>¿Pide huella, cara o PIN en cada pago?</td><td>Ajustes de la app</td></tr>
+          <tr><td><b>5. Alcance</b></td><td>¿Funciona donde compras y con quien te envía dinero?</td><td>Pregunta en los comercios y a tus contactos</td></tr>
+          <tr><td><b>6. Bloqueo</b></td><td>¿Puedes bloquearla si pierdes el celular?</td><td>Ayuda de la billetera</td></tr>
+          <tr><td><b>7. Reclamos</b></td><td>¿A dónde escribes si algo sale mal?</td><td>Canal de la billetera y autoridad de protección al consumidor financiero</td></tr>
+        </tbody>
+      </table></div>
+      <p>El control de aduana de arriba convierte esta tabla en una lista para tu caso. Si tu billetera candidata no pasa un control clave, sigue buscando aunque te la haya recomendado alguien de confianza.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Las páginas del pasaporte</h2>
+      <p>Cada país tiene su página, con su sello de entrada y la fecha en que la revisamos. No damos cifras ni reglas de cada país porque cambian; te decimos qué preguntar y dónde comprobarlo.</p>
+    </article>
+    <ul class="paginas">
+      {PAGINAS.map((p) => <li><small>ENTRADA · {p.p}</small><a href={p.href}>{p.t}</a><p>{p.d}</p></li>)}
+    </ul>
+    <article class="prosa">
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Los tipos de billetera que vas a encontrar en cualquier país</h2>
+      <p>Viajes a donde viajes, las billeteras digitales caen en tres familias. Saber en cuál está tu candidata te dice cuáles controles importan más:</p>
+      <ul class="control">
+        <li><b>La app de tu banco.</b> Tu dinero sigue en tu cuenta bancaria, con las protecciones de esa cuenta. Revisa sobre todo comisiones y alcance.</li>
+        <li><b>Una billetera con saldo de una empresa de pagos.</b> Tu dinero queda guardado por esa empresa. Aquí los controles de autorización y protección del saldo son los más importantes.</li>
+        <li><b>La billetera del teléfono.</b> Guarda tus tarjetas, boletos y tarjetas de tienda, y paga acercando el celular. No guarda tu dinero: cada pago se carga a la tarjeta que elegiste. También es donde viven las <a href="/tarjetas-de-tienda-en-el-wallet/">tarjetas de tienda en el Wallet</a>.</li>
+      </ul>
+      <h2>Cómo usar este pasaporte</h2>
+      <ol class="ruta">
+        <li>Sella tu país arriba y marca para qué quieres la billetera.</li>
+        <li>Abre la app candidata y su sitio, y marca solo lo que comprobaste de verdad.</li>
+        <li>Lee la guía de tu país: <a href="/billeteras-digitales-colombia/">Colombia</a>, <a href="/billeteras-digitales-argentina/">Argentina</a>, <a href="/billeteras-digitales-chile/">Chile</a> o <a href="/billeteras-digitales-mexico/">México</a>.</li>
+        <li>Repite con una segunda candidata y quédate con la que tenga menos pendientes.</li>
+      </ol>
+    </article>
+  </section>
+
+  <Almendro campaign="home" />
+</Base>
+
+<style is:global>
+.herr{max-width:760px;margin:0 auto}
+.s-page{position:relative;width:min(100%,320px);height:250px;margin:0 auto 6px;padding:0;border:0;background:#f6f2e4 var(--motif);border-radius:4px;box-shadow:inset 0 0 0 1px var(--linea)}
+.s-h{display:block;width:100%;text-align:center;font:400 20px/1 var(--fd);letter-spacing:.14em;color:var(--c5);padding:12px 8px 10px;border-bottom:1px solid var(--linea);float:left}
+.s-st{position:absolute;width:88px;height:88px;border:2.5px solid var(--c4);color:var(--c4t);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 9px var(--ft);letter-spacing:.14em;box-shadow:inset 0 0 0 3px #f6f2e4,inset 0 0 0 4.5px var(--c4);cursor:pointer;border-style:dashed;transition:transform .2s;background:#f6f2e4}
+.s-st b{font:400 14px var(--fd);letter-spacing:.04em}
+.s-st.sq{border-radius:6px;width:100px;height:58px;color:var(--c1);border-color:var(--c1);box-shadow:inset 0 0 0 3px #f6f2e4,inset 0 0 0 4.5px var(--c1)}
+.s-st input{position:absolute;opacity:0;width:1px;height:1px}
+.s-st:has(input:checked){border-style:solid;z-index:2;background:#fff}
+.s-st:has(input:focus-visible){outline:3px solid var(--c1);outline-offset:3px}
+.r1{left:10px;top:56px;transform:rotate(-12deg)}.r2{left:110px;top:60px;transform:rotate(8deg)}.r3{left:204px;top:70px;transform:rotate(-6deg)}.r4{left:40px;top:150px;transform:rotate(5deg)}.r5{left:170px;top:160px;transform:rotate(10deg)}
+.s-st.r1:has(input:checked){transform:rotate(-12deg) scale(1.08)}.s-st.r2:has(input:checked){transform:rotate(8deg) scale(1.08)}.s-st.r3:has(input:checked){transform:rotate(-6deg) scale(1.08)}.s-st.r4:has(input:checked){transform:rotate(5deg) scale(1.08)}.s-st.r5:has(input:checked){transform:rotate(10deg) scale(1.08)}
+.guia{text-align:center;margin:8px 0 14px;min-height:28px}
+.herr fieldset.usos,.herr fieldset.ctrl{border:0;border-top:1.5px dashed var(--linea);padding:14px 0 4px;margin:0}
+.herr legend{font:400 22px/1.2 var(--fd);color:var(--c1);padding:0;margin-bottom:8px}
+.herr .usos legend,.herr .ctrl legend{float:left;width:100%}
+.ch{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;font-size:17px;line-height:1.4;clear:left}
+.ch input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--c4)}
+.clave{display:inline-block;font:700 11px/1 var(--ft);letter-spacing:.14em;text-transform:uppercase;color:var(--c1);border:1.5px solid var(--c1);padding:3px 5px;border-radius:3px;margin-left:4px;vertical-align:2px}
+.ayuda{font-size:15px;color:var(--suave);margin:0 0 6px;clear:left}
+.herr .btn{margin-top:12px}
+.visa{margin-top:20px;border:2px solid var(--c1);border-radius:6px;padding:16px;background:#fff}
+.visa-h{display:flex;justify-content:space-between;font:400 18px var(--fd);letter-spacing:.2em;color:var(--c1);border-bottom:1px solid var(--linea);padding-bottom:8px;margin-bottom:12px}
+.visa-g{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.visa .sello{background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px currentColor;border-color:currentColor;animation:sellar .35s ease-out}
+.visa .sello.pend{color:var(--c1)}
+@keyframes sellar{from{transform:rotate(-9deg) scale(1.6);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+.cifras{display:grid;grid-template-columns:1fr;gap:4px;margin:0;flex:1;min-width:160px}
+.cifras div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--linea)}
+.cifras dt{font-size:15px}
+.cifras dd{margin:0;font:400 22px var(--fd);color:var(--c1)}
+.v-frase{font-weight:700;margin:12px 0 0}
+</style>
+
+<script>
+const P: Record<string, string> = { mx: 'México', co: 'Colombia', ar: 'Argentina', cl: 'Chile', ot: 'tu país' };
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLInputElement[];
+const form = $('#aduana') as HTMLFormElement;
+const pais = () => (form.querySelector('input[name=pais]:checked') as HTMLInputElement);
+function sync() {
+  const p = pais(), g = p.dataset.g, n = P[p.value];
+  $('#guia').innerHTML = g ? `<a href="${g}">Leer la guía de ${n} →</a>` : 'Para otros países, usa la lista de controles: sirve igual.';
+  const us = new Set($$('input[name=uso]:checked').map((i) => i.value).concat('base'));
+  document.querySelectorAll<HTMLElement>('.ctrl label[data-u]').forEach((l) => { l.hidden = !us.has(l.dataset.u as string); });
+}
+form.addEventListener('change', sync);
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); sync();
+  const p = pais(), n = P[p.value];
+  const vis = [...document.querySelectorAll<HTMLElement>('.ctrl label[data-u]')].filter((l) => !l.hidden).map((l) => l.querySelector('input') as HTMLInputElement);
+  const ok = vis.filter((i) => i.checked), pend = vis.filter((i) => !i.checked);
+  const clp = pend.filter((i) => i.dataset.c === '1').length;
+  const pct = vis.length ? Math.round((ok.length / vis.length) * 100) : 0;
+  const hoy = new Date().toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase().replace(/\./g, '');
+  $('#v-fecha').textContent = hoy; $('#v-f2').textContent = hoy;
+  $('#v-pais').textContent = n.toUpperCase();
+  const aprob = clp === 0 && pend.length <= 1;
+  $('#v-est').textContent = aprob ? 'ENTRADA' : 'PENDIENTE';
+  $('#v-sello').classList.toggle('pend', !aprob);
+  $('#v-n').textContent = `${ok.length} de ${vis.length}`;
+  $('#v-pct').textContent = `${pct} %`;
+  $('#v-cl').textContent = String(clp);
+  $('#v-frase').textContent = aprob
+    ? `Tu billetera candidata pasa el control para ${n}. Guarda esta lista y repásala si cambian sus condiciones.`
+    : clp ? `Aún no: faltan ${clp} control${clp > 1 ? 'es' : ''} clave. No dejes dinero en esta billetera hasta comprobarlo.` : `Casi: te faltan ${pend.length} controles. Ninguno es clave, pero vale la pena comprobarlos.`;
+  ($('#v-ph') as HTMLElement).hidden = !pend.length;
+  $('#v-pend').innerHTML = pend.map((i) => `<li>${(i.parentElement as HTMLElement).textContent!.replace(/\s*clave\s*$/, '').trim()}${i.dataset.c === '1' ? ' <span class="clave">clave</span>' : ''}</li>`).join('');
+  const d = p.value === 'ot' ? 'de tu país' : `de ${n}`;
+  $('#v-donde').innerHTML = [`El listado de entidades autorizadas del supervisor financiero ${d}.`, `El sitio del banco central ${d}, en su sección de sistemas de pago.`, `La autoridad de protección al consumidor financiero ${d}.`, 'Las condiciones de uso y la tabla de comisiones de la billetera.'].map((x) => `<li>${x}</li>`).join('');
+  $('#v-guia').innerHTML = p.dataset.g ? `<a href="${p.dataset.g}">Sigue con la guía de ${n} →</a>` : '';
+  $('#visa').hidden = false;
+  $('#t-dato').textContent = `Visa de ${n}: ${ok.length} de ${vis.length} controles. Tu billetera ya guarda tus tarjetas de pago; si tienes un negocio, tu tarjeta de lealtad puede vivir en la misma billetera de tus clientes.`;
+  $('#transicion').hidden = false;
+  $('#visa').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+sync();
+</script>

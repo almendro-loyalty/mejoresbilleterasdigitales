@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { DOMINIO, breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Privacidad', path: '/privacidad/' }];
+---
+<Base title="Privacidad · Pasaporte de Billeteras" description="Qué datos recoge Pasaporte de Billeteras (ninguno en el control de aduana), cómo tratamos los correos que nos mandas y a quién escribir." path="/privacidad/" ld={[breadcrumbLd(migas)]}>
+  <div class="pagina"><Migas items={migas} />
+  <article class="prosa">
+    <h1>Política de privacidad</h1>
+    <p>Este sitio no usa cookies de publicidad ni herramientas de análisis de terceros. El control de aduana funciona en tu navegador: el país, los usos y los controles que marcas no salen de tu dispositivo.</p>
+    <h2>Correos</h2>
+    <p>Si nos escribes a <a href={`mailto:hola@${DOMINIO}`}>hola@{DOMINIO}</a>, usamos tu correo solo para responderte y no lo compartimos.</p>
+    <h2>Enlaces externos</h2>
+    <p>Algunas páginas enlazan a sitios de terceros, que tienen sus propias políticas de privacidad.</p>
+    <h2>Más</h2>
+    <p>Vuelve al <a href="/">inicio</a>, lee <a href="/sobre-nosotros/">sobre nosotros</a> o revisa las <a href="/tarjetas-de-tienda-en-el-wallet/">tarjetas de tienda en el Wallet</a>.</p>
+  </article></div>
+</Base>

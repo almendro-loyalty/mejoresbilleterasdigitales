@@ -1,0 +1,1 @@
+{"name": "Pasaporte de Billeteras", "short_name": "Pasaporte de Billeteras", "start_url": "/", "display": "standalone", "background_color": "#6B1E2E", "theme_color": "#6B1E2E", "lang": "es", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}

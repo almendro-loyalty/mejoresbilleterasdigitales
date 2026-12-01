@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sello from '../components/Sello.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/billeteras-digitales-colombia/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Billeteras digitales en Colombia', path }];
+const pasos = [
+  { name: 'Define para qué la quieres', text: 'Pagar en comercios, enviar a personas, comprar en línea, cobrar en tu negocio o guardar dinero. Cada uso pide controles distintos.' },
+  { name: 'Haz una lista corta', text: 'Escoge dos o tres candidatas: la app de tu banco y una o dos billeteras que usen las personas y comercios con los que te mueves.' },
+  { name: 'Comprueba la autorización', text: 'Busca el nombre legal de cada una en el listado de entidades autorizadas del supervisor financiero de Colombia.' },
+  { name: 'Compara comisiones y alcance', text: 'Lee la tabla de comisiones y confirma con quién puedes enviar y recibir: misma app, otros bancos u otras billeteras.' },
+  { name: 'Prueba con poco', text: 'Abre la cuenta, envía y recibe un monto pequeño, paga una vez en un comercio y revisa notificaciones y comprobantes.' },
+  { name: 'Decide y configura', text: 'Activa la confirmación con huella, cara o PIN, los avisos de cada movimiento y anota cómo bloquearla.' },
+];
+const faq = [
+  { q: '¿Cuál es la mejor billetera digital en Colombia?', a: 'La que pase los controles para tu uso: autorizada por el supervisor financiero, con comisiones que entiendes, segura y aceptada por las personas y comercios con los que te mueves. No publicamos un ranking de marcas porque sus condiciones cambian seguido.' },
+  { q: '¿Cómo sé si una billetera está autorizada en Colombia?', a: 'Busca el nombre legal de la empresa (está en las condiciones de uso) en el listado de entidades autorizadas que publica el supervisor financiero en su sitio oficial. Entra escribiendo tú la dirección, no desde un enlace que te enviaron.' },
+  { q: '¿Puedo enviar dinero de una billetera a otra o a un banco?', a: 'Depende de cada billetera. Algunas solo envían dentro de la misma app y otras conectan con bancos y billeteras distintas. Pregúntalo antes de elegir y revisa si ese envío tiene costo.' },
+  { q: '¿Necesito una cuenta de banco para tener billetera digital?', a: 'No siempre. Algunas billeteras se abren solo con tu documento y tu celular. Revisa qué límites de saldo o de movimientos tiene ese tipo de cuenta y cómo puedes subirlos.' },
+];
+---
+<Base
+  title="Billeteras digitales en Colombia: cómo elegir la tuya"
+  description="Billeteras digitales en Colombia: cómo elegir la tuya según el uso, qué preguntar, cómo comprobar que esté autorizada y qué señales de alerta evitar."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo elegir una billetera digital en Colombia', pasos), faqLd(faq)]}
+>
+  <div class="pagina">
+    <Migas items={migas} />
+    <header class="cab">
+      <h1>Elegir billetera digital en Colombia, paso por paso</h1>
+      <Sello pais="COLOMBIA" />
+      <p class="lead">En Colombia vas a encontrar billeteras de bancos, de empresas de pagos y la del propio teléfono. Esta página no te dice cuál bajar: te da el control de aduana para que elijas tú, y te dice dónde comprobar cada respuesta.</p>
+    </header>
+    <article class="prosa">
+      <h2>Antes de comparar marcas: tu uso</h2>
+      <p>La pregunta «¿cuál es la mejor billetera digital en Colombia?» no tiene una sola respuesta, porque depende de para qué la vas a usar. Estos cinco perfiles son de ejemplo y te ayudan a ver cuál eres:</p>
+      <div class="tabla"><table>
+        <thead><tr><th>Perfil (ejemplo)</th><th>Qué necesita</th><th>Control que más pesa</th></tr></thead>
+        <tbody>
+          <tr><td>Quien paga en tiendas del barrio y del centro</td><td>Pagar con QR o acercando el celular</td><td>Alcance: que la acepten donde compra</td></tr>
+          <tr><td>Quien envía dinero a su familia en otra ciudad</td><td>Envíos rápidos y baratos a otras entidades</td><td>Comisiones y nombre del titular antes de enviar</td></tr>
+          <tr><td>Quien recibe pagos por trabajos independientes</td><td>Recibir de muchas personas y sacar el dinero</td><td>Comisiones por recibir y retirar</td></tr>
+          <tr><td>Quien tiene un negocio</td><td>Cobrar con QR y ver cada pago al momento</td><td>Cuánto descuentan y cuándo llega el dinero</td></tr>
+          <tr><td>Quien quiere guardar parte de su dinero en la app</td><td>Saldo protegido y fácil de mover</td><td>Autorización y protección del saldo</td></tr>
+        </tbody>
+      </table></div>
+      <p>Si te reconoces en varios, ordena: el uso que más repetirás cada semana es el que decide.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Las tres familias de billeteras que vas a encontrar</h2>
+      <h3>La app de tu banco</h3>
+      <p>Muchos bancos ofrecen en su app pagos con QR, envíos a números de celular y tarjetas virtuales. Tu dinero sigue en tu cuenta bancaria. Ventaja: ya la tienes y tu dinero conserva las protecciones de esa cuenta. Punto a revisar: con quién te deja enviar y recibir sin costo, porque a veces solo es gratis dentro del mismo banco.</p>
+      <h3>Billeteras de empresas de pagos o de entidades financieras</h3>
+      <p>Son apps donde abres una cuenta con tu documento y tu celular, sin ir a una oficina. Tu dinero queda en manos de la entidad que emite la billetera. Ventaja: rapidez para abrirla y facilidad para enviar y recibir. Punto a revisar: quién es la entidad detrás, si está autorizada y qué límites de saldo y movimientos tiene tu tipo de cuenta.</p>
+      <h3>La billetera del teléfono</h3>
+      <p>Guarda tus tarjetas de débito y crédito para pagar acercando el celular, además de boletos y <a href="/tarjetas-de-tienda-en-el-wallet/">tarjetas de tienda</a>. No guarda tu dinero: cada pago se carga a una tarjeta. Punto a revisar: si tu banco permite agregar tu tarjeta y si los comercios donde compras tienen terminal sin contacto.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Dónde comprobar cada respuesta en Colombia</h2>
+      <p>Tres sitios oficiales te dan casi todo lo que necesitas. No te damos sus direcciones para que no dependas de un enlace: búscalas tú y comprueba que estés en el sitio oficial del Estado antes de escribir cualquier dato.</p>
+      <ul class="control">
+        <li><b>El supervisor financiero de Colombia.</b> Publica el listado de entidades que supervisa. Ahí compruebas que la empresa detrás de tu billetera tiene permiso y qué tipo de entidad es.</li>
+        <li><b>El banco central de Colombia.</b> Su sección de sistemas de pago explica cómo se conectan bancos y billeteras, y si hay iniciativas para que los pagos funcionen entre entidades distintas.</li>
+        <li><b>La autoridad de protección al consumidor financiero y los canales de atención de tu entidad.</b> Son donde reclamas si la billetera no te responde.</li>
+      </ul>
+      <div class="nota"><p><b>Cómo leer el listado:</b> busca por el nombre legal de la empresa, no por el nombre comercial de la app. El nombre legal aparece en las condiciones de uso o al pie de la página de la billetera.</p></div>
+
+      <h2>Las preguntas que le haces a tu candidata</h2>
+      <p>Escríbelas en el chat de soporte de la billetera o búscalas en su ayuda. Si no hay respuesta clara, eso también es una respuesta.</p>
+      <ol class="ruta">
+        <li>¿Cuál es el nombre legal de la entidad que guarda mi dinero?</li>
+        <li>¿Qué tipo de cuenta abro y qué límites de saldo y de movimientos tiene?</li>
+        <li>¿Mi saldo tiene algún seguro o garantía? ¿Hasta dónde?</li>
+        <li>¿Cuánto cuesta enviar a otra billetera, a un banco y a la misma app?</li>
+        <li>¿Cuánto cuesta retirar efectivo y dónde puedo hacerlo?</li>
+        <li>¿Hay un cobro mensual por mantener la cuenta o por no usarla?</li>
+        <li>¿Puedo pagar con QR en comercios que usan otras apps?</li>
+        <li>¿Cómo bloqueo la cuenta si pierdo el celular?</li>
+        <li>¿Por dónde reclamo y en cuánto tiempo responden?</li>
+      </ol>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Si tienes un negocio en Colombia</h2>
+      <p>Para cobrar, las preguntas cambian. Lo que importa es cuánto te llega y cuándo:</p>
+      <ul class="control">
+        <li>¿Qué comisión descuentan por cada pago y hay cargos fijos al mes?</li>
+        <li>¿El código QR que me dan lo pueden pagar clientes de otras apps y bancos?</li>
+        <li>¿En cuánto tiempo pasa el dinero a mi cuenta y a qué tipo de cuenta puede llegar?</li>
+        <li>¿Puedo ver cada pago en mi celular al momento, sin depender de la pantalla del cliente?</li>
+        <li>¿Qué reportes me dan para mi contabilidad?</li>
+      </ul>
+      <p>Y una idea extra: tus clientes ya pagan con el celular, así que tu tarjeta de lealtad también puede vivir ahí. Lo explicamos en <a href="/tarjetas-de-tienda-en-el-wallet/">tarjetas de tienda en el Wallet</a>.</p>
+
+      <h2>Señales de alerta</h2>
+      <ul class="control">
+        <li>No encuentras el nombre legal de la empresa en ningún lado.</li>
+        <li>Prometen ganancias altas por dejar tu dinero o por invitar a otras personas.</li>
+        <li>Te piden claves o códigos por mensaje o por llamada.</li>
+        <li>Solo puedes instalarla desde un enlace y no desde la tienda de apps de tu teléfono.</li>
+        <li>La tabla de comisiones no existe o cambia sin aviso.</li>
+      </ul>
+
+      <h2>Cómo elegir, en seis pasos</h2>
+      <ol class="ruta">
+        {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+      </ol>
+      <p>Para hacerlo más rápido, usa el <a href="/">control de aduana del pasaporte</a>: sella Colombia, marca tu uso y comprueba punto por punto.</p>
+
+      <section class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+      <Sigue path={path} />
+    </article>
+  </div>
+</Base>

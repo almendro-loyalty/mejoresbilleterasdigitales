@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { DOMINIO, breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }];
+---
+<Base title="Sobre nosotros · Pasaporte de Billeteras" description="Quiénes hacemos Pasaporte de Billeteras, por qué no publicamos rankings de marcas y cómo revisamos cada página del pasaporte." path="/sobre-nosotros/" ld={[breadcrumbLd(migas)]}>
+  <div class="pagina"><Migas items={migas} />
+  <article class="prosa">
+    <h1>Quiénes somos</h1>
+    <p>Pasaporte de Billeteras es una guía, país por país, para elegir billetera digital en América Latina. La escribe el Equipo editorial.</p>
+    <p class="propiedad"></p>
+    <h2>Cómo trabajamos</h2>
+    <ul class="control">
+      <li>No publicamos rankings de marcas: sus condiciones cambian seguido. Te damos los controles para que elijas tú.</li>
+      <li>No damos cifras ni reglas de cada país. Te decimos qué preguntar y dónde comprobarlo.</li>
+      <li>Cada página lleva un sello con la fecha en que la revisamos.</li>
+      <li>El control de aduana corre en tu navegador y no guarda tus respuestas.</li>
+    </ul>
+    <h2>Por dónde empezar</h2>
+    <p>Usa el <a href="/">control de aduana</a> o ve directo a <a href="/billeteras-digitales-colombia/">Colombia</a>, <a href="/billeteras-digitales-argentina/">Argentina</a>, <a href="/billeteras-digitales-chile/">Chile</a> o <a href="/billeteras-digitales-mexico/">México</a>.</p>
+    <h2>Contacto</h2>
+    <p>Escríbenos a <a href={`mailto:hola@${DOMINIO}`}>hola@{DOMINIO}</a> si encuentras un error o quieres que agreguemos tu país.</p>
+  </article></div>
+</Base>

@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sello from '../components/Sello.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/billeteras-digitales-chile/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Billeteras digitales en Chile', path }];
+const faq = [
+  { q: '¿Cuál es la mejor billetera digital en Chile?', a: 'La que pase los controles para tu uso. Si compras sobre todo en línea, pesa que te dé una tarjeta virtual que puedas pausar; si pagas en tiendas, que tu tarjeta funcione acercando el celular.' },
+  { q: '¿Qué es una tarjeta de prepago?', a: 'Es una tarjeta que solo gasta el saldo que cargaste antes. No es crédito. Muchas billeteras entregan una tarjeta de prepago, física o virtual, ligada a tu saldo en la app.' },
+  { q: '¿Puedo tener más de una billetera?', a: 'Sí. Mucha gente usa una para compras en línea y otra, o la app de su banco, para el día a día. Lo importante es revisar en cada una los cobros mensuales, para no pagar por una cuenta que casi no usas.' },
+  { q: '¿Es seguro pagar acercando el celular?', a: 'Al pagar acercando el celular viaja un número sustituto de tu tarjeta y un código de un solo uso, no tu número real. Mantén activo el bloqueo de pantalla y los avisos de cada pago.' },
+];
+---
+<Base
+  title="Billeteras digitales en Chile: tarjeta virtual y más"
+  description="Billeteras digitales en Chile: cómo elegir según compres en línea o en tiendas, tarjeta virtual y de prepago, pagos sin contacto y dónde comprobar."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <div class="pagina">
+    <Migas items={migas} />
+    <header class="cab">
+      <h1>Elegir billetera digital en Chile: en línea y en la tienda</h1>
+      <Sello pais="CHILE" />
+      <p class="lead">Si la mayoría de tus compras son en internet, buscas una cosa; si pagas en tiendas, otra. Esta página te ayuda a elegir según cómo compras, con las preguntas para tu candidata y dónde comprobar cada respuesta.</p>
+    </header>
+    <article class="prosa">
+      <h2>¿Compras más en línea o en tiendas?</h2>
+      <div class="tabla"><table>
+        <thead><tr><th>Si compras sobre todo…</th><th>Busca</th><th>Pregunta</th></tr></thead>
+        <tbody>
+          <tr><td>En línea y en suscripciones</td><td>Tarjeta virtual que puedas pausar o cambiar</td><td>¿Puedo crear una tarjeta virtual por tienda y bloquearla sin bloquear la cuenta?</td></tr>
+          <tr><td>En tiendas físicas</td><td>Pagar acercando el celular</td><td>¿Puedo agregar la tarjeta a la billetera de mi teléfono?</td></tr>
+          <tr><td>A personas</td><td>Transferencias a cualquier banco</td><td>¿Cuánto cuesta y me muestra el nombre del titular antes de enviar?</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Tarjeta virtual, de prepago y de débito: la diferencia</h2>
+      <p>Muchas billeteras entregan una tarjeta. Antes de usarla, sabe de qué tipo es:</p>
+      <ul class="control">
+        <li><b>De prepago:</b> gasta solo lo que cargaste. No hay deuda. Revisa si tiene cobro mensual y cuánto cuesta cargarla.</li>
+        <li><b>De débito:</b> descuenta de una cuenta. Las reglas son las de esa cuenta.</li>
+        <li><b>Virtual:</b> existe solo en la app, con su número y código. Es útil para compras en línea porque puedes pausarla si una tienda te cobra algo que no reconoces.</li>
+      </ul>
+      <div class="nota"><p><b>Truco para suscripciones:</b> si tu billetera permite varias tarjetas virtuales, usa una por servicio. Cuando quieras cancelar, la pausas y el cobro deja de pasar, aunque igual debes cancelar en el servicio.</p></div>
+
+      <h2>Pagar acercando el celular</h2>
+      <p>Si tu billetera te da una tarjeta, pregunta si puedes agregarla a la billetera de tu teléfono para pagar sin contacto. Así no sacas la tarjeta en la tienda: el celular entrega un número sustituto y un código que sirve una sola vez. Revisa que tu teléfono tenga la función de pagos sin contacto activada y que la tienda tenga una terminal con el símbolo de ondas.</p>
+
+      <h2>Las preguntas para tu candidata</h2>
+      <ol class="ruta">
+        <li>¿Qué empresa emite la billetera y la tarjeta, y está autorizada?</li>
+        <li>¿La tarjeta es de prepago o de débito? ¿Es física, virtual o ambas?</li>
+        <li>¿Cuánto cuesta cargar saldo, mantener la tarjeta y retirar efectivo?</li>
+        <li>¿Cuánto cobran por compras en otra moneda?</li>
+        <li>¿Puedo pausar la tarjeta desde la app?</li>
+        <li>¿Me notifica cada compra al momento?</li>
+        <li>¿Cómo reclamo un cargo que no reconozco y en cuánto tiempo responden?</li>
+      </ol>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Dónde comprobar cada respuesta en Chile</h2>
+      <ul class="control">
+        <li><b>El supervisor financiero de Chile:</b> su listado de entidades que supervisa; busca ahí a quien emite la billetera y la tarjeta.</li>
+        <li><b>El banco central de Chile:</b> su sección sobre medios y sistemas de pago.</li>
+        <li><b>La autoridad de protección al consumidor:</b> el canal para reclamar si la billetera no te responde.</li>
+      </ul>
+      <p>Busca tú las direcciones oficiales y entra escribiéndolas; no uses enlaces que te llegan por mensaje.</p>
+
+      <h2>Si tienes un negocio en Chile</h2>
+      <p>Cobrar con billeteras puede ser con terminal (los clientes acercan su celular) o con QR. Pregunta la comisión por cada pago, si hay un cargo fijo por la terminal, en cuánto tiempo llega el dinero y si ves cada pago al momento. Tus clientes llevan su billetera en el celular: ahí puede vivir también tu <a href="/tarjetas-de-tienda-en-el-wallet/">tarjeta de tienda</a>.</p>
+
+      <h2>Una prueba de cinco minutos</h2>
+      <p>Antes de usar tu billetera para todo, haz una compra pequeña en línea con la tarjeta virtual y otra en una tienda acercando el celular. Revisa que en los dos casos llegue la notificación con el monto exacto, y luego pausa la tarjeta virtual y vuelve a activarla para comprobar que funciona. Si alguno de esos pasos es confuso o tarda, mejor saberlo ahora y no el día que necesites bloquearla de verdad.</p>
+      <h2>Señales de alerta</h2>
+      <ul class="control">
+        <li>No hay forma de pausar la tarjeta ni de bloquear la cuenta desde la app.</li>
+        <li>Te piden el código de tu tarjeta virtual o tu clave por teléfono.</li>
+        <li>No encuentras quién emite la tarjeta.</li>
+      </ul>
+      <p>Para revisarlo todo en orden, usa el <a href="/">control de aduana del pasaporte</a>: sella Chile y marca «Comprar en línea».</p>
+
+      <section class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+      <Sigue path={path} />
+    </article>
+  </div>
+</Base>

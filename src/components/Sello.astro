@@ -1,0 +1,9 @@
+---
+// Firma: sello de «ENTRADA» con país y fecha en cada guía.
+import { FECHA } from '../data/site';
+interface Props { pais: string; forma?: 'c' | 'r' }
+const { pais, forma = 'c' } = Astro.props;
+---
+<div class={`sello sello-${forma}`} role="note" aria-label={`Sello de entrada: ${pais}, revisado el ${FECHA}`}>
+  <small>ENTRADA</small><b>{pais}</b><small>{FECHA}</small>
+</div>
