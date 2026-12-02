@@ -94,6 +94,12 @@ ol.ruta li::marker{font-family:var(--fd);color:var(--c1);font-size:1.15em}
 .hero{text-align:center;padding:8px 0 26px;background:var(--motif2)}
 .hero .lead{margin:0 auto 6px;color:var(--c3)}
 .hero h1{color:var(--c3);max-width:780px;margin:0 auto .35em}
+.hero .frase{font-size:21px;line-height:1.35;color:var(--c3);max-width:640px;margin:0 auto 16px}
+.hero .pasos-l{font-size:16px;line-height:1.5;color:var(--c3);margin:14px auto 0}
+.pasos-l span{white-space:nowrap}
+.pasos-l b{display:inline-block;min-width:22px;text-align:center;background:var(--c2);color:var(--c1);border-radius:50%;margin-right:3px;font-family:var(--fd);font-weight:400}
+.lead-home{color:var(--c3);text-align:center;margin:24px auto 0}
+@media (max-width:640px){.hero{padding-bottom:18px}.hero .kicker{margin-top:0}.hero h1{font-size:32px}.hero .frase{font-size:19px;margin-bottom:14px}.hero .pasos-l{font-size:15px;margin-top:12px}}
 .paginas{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .paginas li{margin:0;border:1.5px solid var(--linea);padding:14px 16px;background:#f6f2e4;border-radius:4px}
 .paginas small{display:block;font:700 11px var(--ft);letter-spacing:.2em;color:var(--c4t)}
@@ -138,6 +144,11 @@ ol.ruta li::marker{font-family:var(--fd);color:var(--c1);font-size:1.15em}
 .has-sticky .pie{padding-bottom:90px}
 .sticky{display:none}
 @media (max-width:820px){
-  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;height:52px;padding:0 12px;background:var(--c1) var(--motif2);border-top:2px solid var(--c2);color:var(--c2);font:400 16px/1.2 var(--fd);letter-spacing:.02em;text-decoration:none;text-align:center}
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;height:52px;padding:0 12px;background:var(--c1d);border-top:2px solid var(--c2);color:var(--c3);font:400 16px/1.2 var(--fd);letter-spacing:.02em;text-decoration:none;text-align:center}
   .sticky:hover{color:var(--c3)}
 }
+
+/* T5 · D2: la barra se esconde al cargar y aparece con el primer resultado o al 50 % del scroll */
+.has-sticky .sticky{transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+.has-sticky .sticky.on{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+@media (prefers-reduced-motion:reduce){.has-sticky .sticky,.has-sticky .sticky.on{transition:none!important}}

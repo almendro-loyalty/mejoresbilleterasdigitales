@@ -44,7 +44,9 @@ const controles = [
   <section class="hero">
     <span class="kicker" style="color:var(--c2)">Pasaporte · página 1</span>
     <h1>Las mejores billeteras digitales, país por país</h1>
-    <p class="lead">No hay una billetera mejor para todos. Hay una mejor para ti, en tu país y para lo que la vas a usar. Sella tu país, pasa tu billetera candidata por el control de aduana y sal con tu visa.</p>
+    <p class="frase">Elige tu país y mira qué revisar antes de dejar tu saldo.</p>
+    <a class="btn btn-heroe" href="#pasaporte">Elige tu país</a>
+    <p class="pasos-l"><span><b>1</b> Sella tu país ·</span> <span><b>2</b> Marca lo que comprobaste ·</span> <span><b>3</b> Mira tu visa</span></p>
   </section>
 
   <section class="pagina herr" id="pasaporte" aria-labelledby="pp-h">
@@ -98,7 +100,9 @@ const controles = [
     </div>
   </section>
 
-  <Transicion campaign="home" titulo="Última página del pasaporte: tus tarjetas de tienda en el Wallet" oculto>
+  <p class="lead lead-home">No hay una billetera mejor para todos. Hay una mejor para ti, en tu país y para lo que la vas a usar. Sella tu país, pasa tu billetera candidata por el control de aduana y sal con tu visa.</p>
+
+  <Transicion titulo="Última página del pasaporte: tus tarjetas de tienda en el Wallet" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
   </Transicion>
 
@@ -147,11 +151,11 @@ const controles = [
     </article>
   </section>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
 
 <style is:global>
-.herr{max-width:760px;margin:0 auto}
+.herr{max-width:760px;margin:0 auto;scroll-margin-top:10px}
 .s-page{position:relative;width:min(100%,320px);height:250px;margin:0 auto 6px;padding:0;border:0;background:#f6f2e4 var(--motif);border-radius:4px;box-shadow:inset 0 0 0 1px var(--linea)}
 .s-h{display:block;width:100%;text-align:center;font:400 20px/1 var(--fd);letter-spacing:.14em;color:var(--c5);padding:12px 8px 10px;border-bottom:1px solid var(--linea);float:left}
 .s-st{position:absolute;width:88px;height:88px;border:2.5px solid var(--c4);color:var(--c4t);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 9px var(--ft);letter-spacing:.14em;box-shadow:inset 0 0 0 3px #f6f2e4,inset 0 0 0 4.5px var(--c4);cursor:pointer;border-style:dashed;transition:transform .2s;background:#f6f2e4}
@@ -224,6 +228,7 @@ form.addEventListener('submit', (e) => {
   $('#visa').hidden = false;
   $('#t-dato').textContent = `Visa de ${n}: ${ok.length} de ${vis.length} controles. Tu billetera ya guarda tus tarjetas de pago; si tienes un negocio, tu tarjeta de lealtad puede vivir en la misma billetera de tus clientes.`;
   $('#transicion').hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
   $('#visa').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 });
 sync();
