@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sello from '../components/Sello.astro';
+import Sigue from '../components/Sigue.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+import { PREGUNTAS, EJEMPLO, veredicto } from '../data/aduana';
+const path = '/billetera-virtual/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Billetera virtual', path }];
+const v = veredicto(EJEMPLO.r);
+const faq = [
+  { q: '¿Qué es una billetera virtual?', a: 'Es una app que guarda dinero o medios de pago en tu celular y te deja pagar, transferir y cobrar sin efectivo. Algunas guardan un saldo propio; otras solo usan la tarjeta o la cuenta que ya tienes.' },
+  { q: '¿Billetera virtual y billetera digital son lo mismo?', a: 'En el uso diario, sí: son dos nombres para lo mismo. En Argentina se dice más «billetera virtual»; en otros países, «billetera digital». Lo que cambia la decisión no es el nombre, sino si la app guarda tu saldo o no.' },
+  { q: '¿La hoja de aduana guarda mis respuestas?', a: 'No. El sello se calcula en tu navegador con lo que marcas. No se envía ni se guarda nada.' },
+];
+---
+<Base
+  title="Billetera virtual: 7 preguntas antes de dejar tu saldo"
+  description="Billetera virtual: qué es, en qué se diferencia de una billetera digital y las 7 preguntas que haces antes de dejarle tu saldo, con Argentina y Chile."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+  sticky
+>
+  <div class="pagina">
+    <Migas items={migas} />
+    <header class="cab">
+      <h1>Billetera virtual: la aduana que pasas antes de dejar tu saldo</h1>
+      <Sello pais="VIRTUAL" forma="r" />
+      <p class="lead">Una billetera virtual es una app donde puedes dejar dinero para pagar y transferir desde el celular. Antes de cargarle tu saldo, pásala por la aduana: siete preguntas de sí o no y un sello al final.</p>
+    </header>
+
+    <p class="pasos-l"><span><b>1</b> Escribe el nombre de tu billetera ·</span> <span><b>2</b> Responde las 7 preguntas ·</span> <span><b>3</b> Mira tu sello</span></p>
+    <form id="bv-form" class="bv" novalidate>
+      <p class="bv-ej" id="bv-ej">Ejemplo ya lleno: «{EJEMPLO.nombre}» es una billetera ficticia. Cambia las respuestas o empieza con la tuya.</p>
+      <label class="bv-n">Nombre de la billetera <input id="bv-nombre" type="text" value={EJEMPLO.nombre} maxlength="40" autocomplete="off" /></label>
+      <ol class="bv-q">
+        {PREGUNTAS.map((q, i) => (
+          <li>
+            <fieldset>
+              <legend>{q.t} {q.clave && <span class="bv-c">clave</span>}</legend>
+              <label><input type="radio" name={q.id} value="si" checked={EJEMPLO.r[i] === true} /> Sí</label>
+              <label><input type="radio" name={q.id} value="no" checked={EJEMPLO.r[i] === false} /> No</label>
+            </fieldset>
+          </li>
+        ))}
+      </ol>
+      <button type="button" class="btn sec" id="bv-limpiar">Empezar con mi billetera</button>
+    </form>
+
+    <div class="bv-res" id="bv-res" aria-live="polite">
+      <div class={`sello sello-c bv-s ${v.sello === 'PASA' ? '' : 'pend'}`} id="bv-sello"><small>ADUANA</small><b id="bv-sb">{v.sello}</b><small id="bv-nm">{EJEMPLO.nombre.toUpperCase()}</small></div>
+      <p id="bv-frase"><b>{EJEMPLO.nombre}: {v.si} de 7 en sí.</b> Pasa con cuidado: ninguna pregunta clave quedó en no, pero antes de dejar tu saldo resuelve estas dos.</p>
+      <ul class="control" id="bv-pend">{v.pendientes.map((i) => <li>{PREGUNTAS[i].no}</li>)}</ul>
+    </div>
+
+    <Transicion titulo="Última página del pasaporte: tus tarjetas de tienda en el Wallet" oculto>
+      <p slot="dato" class="dato" id="t-dato"></p>
+    </Transicion>
+
+    <article class="prosa">
+      <h2>¿Qué es una billetera virtual?</h2>
+      <p>Una billetera virtual es una app que te deja pagar, transferir y cobrar desde el celular. Hay dos tipos y conviene saber en cuál estás: las que <b>guardan un saldo propio</b> (cargas dinero y queda en manos de la empresa de la app) y las que <b>solo usan lo que ya tienes</b>, como tu tarjeta o tu cuenta del banco. La aduana de esta página es para las primeras: cuando dejas saldo, la pregunta deja de ser «¿es cómoda?» y pasa a ser «¿quién cuida mi dinero?».</p>
+
+      <h2>Billetera virtual y billetera digital: ¿es lo mismo?</h2>
+      <p>En la práctica, sí. Son dos nombres para la misma idea, y cada país prefiere uno: en Argentina se escucha más «billetera virtual»; en México, Colombia o Chile, «billetera digital». Lo que sí cambia la decisión es la familia de la app: la de tu banco, una empresa de pagos con saldo, o la billetera del teléfono, que guarda tus tarjetas de pago, boletos y también las <a href="/tarjetas-de-tienda-en-el-wallet/">tarjetas de tienda en el Wallet</a>, pero no guarda dinero propio.</p>
+
+      <h2>¿Es segura una billetera virtual?</h2>
+      <p>Puede serlo, y depende de dos cosas: de la empresa que guarda tu saldo y de cómo la usas tú. La empresa responde por las preguntas 1 y 2 de la hoja: si está registrada donde corresponde y qué protección tiene tu dinero. Tú respondes por las preguntas 5 y 6: saber cómo bloquear la cuenta y pedir huella, cara o PIN en cada pago. Por eso tres de las siete preguntas son <b>clave</b>: si una queda en «no», la billetera no pasa, aunque te la haya recomendado alguien de confianza.</p>
+
+      <div class="sep" aria-hidden="true"></div>
+      <h2>Las 7 preguntas antes de dejar tu saldo</h2>
+      <ol class="ruta">
+        <li><b>Quién guarda tu saldo.</b> El nombre legal está en las condiciones de uso; búscalo en el registro oficial de tu país.</li>
+        <li><b>Qué protección tiene.</b> Un depósito en un banco y un saldo en una empresa de pagos pueden tener protecciones distintas.</li>
+        <li><b>Cuánto cuesta cargar y retirar.</b> Un saldo que cuesta sacar vale menos de lo que dice la pantalla.</li>
+        <li><b>Si tu saldo rinde o no.</b> Si rinde, tu dinero se invierte en algo, y su valor puede bajar.</li>
+        <li><b>Cómo se bloquea.</b> Si pierdes el celular, el bloqueo tiene que poder hacerse desde otro lado.</li>
+        <li><b>Huella, cara o PIN en cada pago.</b> No basta con que lo pida al abrir la app.</li>
+        <li><b>A dónde reclamar.</b> El canal de la billetera y la autoridad de protección al consumidor de tu país.</li>
+      </ol>
+      <p>Marca solo lo que comprobaste de verdad. Si no sabes la respuesta, es un «no» hasta que la encuentres.</p>
+
+      <h2>¿Cómo cargar saldo en una billetera virtual?</h2>
+      <p>Casi todas ofrecen tres caminos: una transferencia desde tu cuenta del banco, una tarjeta de débito, o efectivo en un comercio adherido que te da un código. Antes de la primera carga, mira la tabla de comisiones: cargar puede ser gratis y retirar no, o al revés. Empieza con poco: carga un monto pequeño, haz un pago y una transferencia, y confirma que te llega el aviso de cada movimiento con el monto exacto. Recién entonces carga lo que piensas usar en el mes.</p>
+
+      <h2>Billetera virtual en Argentina y en Chile: qué cambia</h2>
+      <p>Las preguntas son las mismas en los dos países; cambia lo que más pesa. En Argentina mucha gente deja dinero guardado en la billetera y le pide rendimiento, así que la pregunta 4 se vuelve central: la guía de <a href="/billeteras-digitales-argentina/">billeteras digitales en Argentina</a> separa el dinero para usar del dinero para guardar. En Chile pesa más la tarjeta que entrega la billetera, virtual o de prepago, para comprar en línea: la guía de <a href="/billeteras-digitales-chile/">billeteras digitales en Chile</a> explica la diferencia y cómo pausarla. En los dos casos, busca tú las direcciones oficiales del supervisor y entra escribiéndolas; no uses enlaces que te llegan por mensaje.</p>
+
+      <section class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+      <Sigue path={path} />
+    </article>
+  </div>
+</Base>
+
+<style>
+.bv{border:2px solid var(--c1);border-radius:6px;padding:14px 16px;background:#fff;margin:6px 0 0}
+.bv-ej{font-size:15px;margin:0 0 10px}
+.bv-n{display:block;font-weight:700;margin-bottom:8px}
+.bv-n input{display:block;width:100%;font:inherit;padding:8px;border:1.5px solid var(--linea);border-radius:4px;margin-top:4px}
+.bv-q{margin:0;padding-left:1.3em}
+.bv-q li{border-top:1.5px dashed var(--linea);padding:8px 0}
+.bv-q fieldset{border:0;margin:0;padding:0}
+.bv-q legend{padding:0;margin-bottom:4px;line-height:1.4}
+.bv-q label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px}
+.bv-q input{width:22px;height:22px;accent-color:var(--c4)}
+.bv-c{display:inline-block;font:700 11px/1 var(--ft);letter-spacing:.14em;text-transform:uppercase;color:var(--c1);border:1.5px solid var(--c1);padding:3px 5px;border-radius:3px;vertical-align:2px}
+.bv-res{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin:18px 0;border:2px solid var(--c1);border-radius:6px;padding:16px;background:#fff}
+.bv-res .control{grid-column:1/-1;margin:0}
+.bv-s{margin:0;background:#fff}
+.bv-s b{font-size:16px}
+.bv-s.pend{color:var(--c1);border-color:var(--c1);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px var(--c1)}
+</style>
+
+<script>
+import { PREGUNTAS, veredicto } from '../data/aduana';
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const form = $('#bv-form') as HTMLFormElement;
+const nombreEl = $('#bv-nombre') as HTMLInputElement;
+let tocado = false;
+function leer() {
+  return PREGUNTAS.map((q) => { const x = form.querySelector(`input[name=${q.id}]:checked`) as HTMLInputElement | null; return x ? x.value === 'si' : null; });
+}
+function pintar() {
+  const r = leer(), v = veredicto(r), n = nombreEl.value.trim() || 'Tu billetera';
+  const resp = r.filter((x) => x !== null).length;
+  $('#bv-sb').textContent = v.sello; $('#bv-nm').textContent = n.toUpperCase().slice(0, 18);
+  $('#bv-sello').classList.toggle('pend', v.sello !== 'PASA');
+  const fr = v.sello === 'PASA' ? 'Pasa: las siete en sí. Guarda esta hoja y vuelve a pasarla si cambian sus condiciones.'
+    : v.sello === 'NO PASA' ? `No pasa: ${v.clavesNo === 1 ? 'una pregunta clave quedó' : v.clavesNo + ' preguntas clave quedaron'} en no o sin responder. No le dejes saldo hasta resolverlo.`
+    : `Pasa con cuidado: ninguna pregunta clave quedó en no, pero antes de dejar tu saldo resuelve ${v.pendientes.length === 1 ? 'esta' : 'estas ' + v.pendientes.length}.`;
+  $('#bv-frase').innerHTML = '';
+  const b = document.createElement('b'); b.textContent = `${n}: ${v.si} de 7 en sí${resp < 7 ? ` (${7 - resp} sin responder)` : ''}.`;
+  $('#bv-frase').append(b, ' ' + fr);
+  $('#bv-pend').innerHTML = v.pendientes.map((i) => `<li>${PREGUNTAS[i].no}</li>`).join('');
+  if (tocado && resp === 7) {
+    $('#t-dato').textContent = `Sello de ${n}: ${v.sello.toLowerCase()}. Tu billetera del teléfono también guarda tarjetas de tienda; si tienes un negocio, tu tarjeta de lealtad puede vivir ahí.`;
+    $('#transicion').hidden = false;
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
+  }
+}
+form.addEventListener('change', () => { tocado = true; $('#bv-ej').hidden = true; pintar(); });
+nombreEl.addEventListener('input', pintar);
+$('#bv-limpiar').addEventListener('click', () => {
+  form.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((i) => { i.checked = false; });
+  nombreEl.value = ''; $('#bv-ej').hidden = true; nombreEl.focus(); pintar();
+});
+</script>
