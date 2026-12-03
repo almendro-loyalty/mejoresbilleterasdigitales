@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Sello from '../components/Sello.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/billeteras-digitales-argentina/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Billeteras digitales en Argentina', path }];
 const pasos = [
@@ -106,6 +107,7 @@ const faq = [
         <h2>Preguntas frecuentes</h2>
         {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
       </section>
+      <BloqueGuia tema="una billetera digital en Argentina" ruta="/billeteras-digitales-argentina/" />
       <Sigue path={path} />
     </article>
   </div>

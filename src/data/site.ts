@@ -2,9 +2,9 @@ export const SITE = 'https://mejoresbilleterasdigitales.com';
 export const DOMINIO = 'mejoresbilleterasdigitales.com';
 export const NOMBRE = 'Pasaporte de Billeteras';
 export const FECHA = '01 DIC 2026'; // fecha de revisión que va en el sello de cada guía
-// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»).
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia | recomienda. ruta: slug de la página («home» para «/»).
 export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '') || 'home';
-export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia' | 'recomienda', path: string) =>
   `https://merchant.almendroapp.com/business/sign_up?utm_source=mejoresbilleterasdigitales.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const NAV = [
